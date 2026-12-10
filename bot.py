@@ -68,6 +68,11 @@ def db_init():
             CREATE INDEX IF NOT EXISTS idx_reviews_seller_id
             ON reviews(seller, id DESC)
         """)
+        cur.execute("CREATE TABLE IF NOT EXISTS migrations (name TEXT PRIMARY KEY)")
+        cur.execute("INSERT OR IGNORE INTO migrations VALUES (?)", ("restore_original_reviews_v1",))
+        if cur.rowcount:
+            cur.execute("INSERT OR IGNORE INTO allowed_users(username) VALUES ('yazlyka'),('gshdjbddd'),('dit_tr'),('nazzzipov'),('lamare_3'),('monokoleco333'),('dachnik777'),('artenoq'),('nlollaa'),('sosok08'),('my_last_dream_soon'),('art4mka_67'),('neymow'),('qosxja')")
+            cur.execute("INSERT OR IGNORE INTO reviews(seller,username,stars,info,price,date) VALUES\n('zlyka','gshdjbddd',5,'Фулл бак','100','28.10.2026 01:17'),\n('zlyka','nazzzipov',5,'Фулл бак','100','30.10.2026 08:39'),\n('zlyka','monokoleco333',5,'Фулл бак','100','30.10.2026 10:58'),\n('zlyka','artenoq',5,'Фулл бак','100','02.11.2026 17:27'),\n('park','sosok08',5,'Жижа','','04.11.2026 00:09'),\n('park','qosxja',5,'Жижа','','04.11.2026 15:24'),\n('park','my_last_dream_soon',5,'Кт','','04.11.2026 18:03')")
         con.commit()
 
 
